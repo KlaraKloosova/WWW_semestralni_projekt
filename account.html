@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RegalGO - Account</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #f8f9fa;
+            color: #1F2937;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+
+        header {
+            background: linear-gradient(90deg, rgba(128, 238, 152, 1) 0%, rgba(9, 209, 199, 1) 50%, rgba(12, 100, 120, 1) 100%);
+            color: white;
+            padding: 0 30px;
+            height: 70px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .logo_container img {
+            height: 40px;
+            width: auto;
+        }
+
+        .logo_container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo_text {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .navbar {
+            display: flex;
+            gap: 25px;
+        }
+
+        .navbar a {
+            color:#dde0e3;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 5px 0;
+            transition: color 0.2s;
+        }
+        .navbar a:hover {
+            color: white;
+        }
+
+
+        .main_content {
+            flex: 1;
+            width: 100%;
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+
+        .profile_header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .avatar_container {
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        .avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background-color: #e2e8f0;
+            border: 3px solid #4fd1c5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: #4b5563;
+            overflow: hidden;
+        }
+
+        .edit_icon {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background-color: #0c505c;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            border: 2px solid white;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .edit_icon:hover { 
+            transform: scale(1.1); 
+        }
+
+        .profile_name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1F2937;
+            margin-bottom: 5px;
+        }
+
+        .profile_email {
+            color: #6b7280;
+            font-size: 0.95rem;
+        }
+
+        .settings_group {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+
+        .group_title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #6b7280;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+            padding-left: 20px; 
+        }
+
+
+        .settings_item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 20px; 
+            background: white;
+            text-decoration: none;
+            border-bottom: 1px solid #f3f4f6;
+            transition: background-color 0.2s;
+            cursor: pointer;
+        }
+        .settings_item:last-child {
+            border-bottom: none;
+        }
+        .settings_item:hover {
+            background-color: #f7f7f7;
+        }
+
+        .item {
+            display: flex;
+            align-items: center;
+            color: #1F2937;
+            font-weight: 500;
+            font-size: 1rem;
+        }
+
+        .signout_btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 15px;
+            background-color: #ffcccc;
+            color: #281616;
+            font-weight: 600;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            margin-top: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .signout_btn:hover{
+            background-color: #ff7171;
+            color: #fff;
+        }
+
+        footer {
+            background-color: white;
+            border-top: 1px solid #e5e7eb;
+            padding: 30px 0;
+            margin-top: auto; 
+            text-align: center;
+            color: #6b7280;
+            font-size: 0.9rem;
+            
+        }
+
+        footer a {
+            text-decoration: none;
+            color: #6b7280;
+        }
+        footer a:hover {
+            color: #4a4e57;
+        }
+
+        .footer_links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 15px;
+        }
+
+/*Breakpointy*/
+
+        /* Tablety a menší laptopy */
+        @media (max-width: 1024px) {
+            .product_grid {
+            grid-template-columns: repeat(3, 1fr);
+            }
+
+            main {
+                padding: 30px 15px;
+            }
+        }
+
+        /* Tablety na výšku a velké telefony */
+        @media (max-width: 768px) {
+            .product_grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            header {
+                padding: 0 15px;
+            }
+            .navbar {
+                gap: 15px;
+            }
+        }
+
+        /* Telefony */
+        @media (max-width: 480px) {
+            header {
+                height: auto;
+                flex-direction: column;
+                padding: 15px;
+                gap: 15px;
+            }
+
+            .navbar {
+                width: 100%;
+                justify-content: space-between;
+                font-size: 0.9rem;
+            }
+
+            .navbar a {
+                color: white;
+            }
+
+            .product_grid {
+                grid-template-columns: 1fr;
+            }
+
+            .store_selection {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .store_name {
+                padding: 8px 12px;
+                font-size: 0.85rem;
+            }
+
+            .selection_title {
+                font-size: 1.3rem;
+                text-align: center;
+            }
+
+            .selection_subtitle {
+                text-align: center;
+            }
+            
+            .footer_links {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .category_pill:nth-child(n+4) {
+                display: none;
+            }
+
+        }
+    </style>
+</head>
+<body>
+
+   <header>
+        <a href="home.html" class="logo_container">
+            <img src="logo.png">
+            <span class="logo_text">RegalGO</span>
+        </a>
+        <nav class="navbar">
+            <a href="home.html">Home</a>
+            <a href="shopping.html">Shopping</a>
+            <a href="account.html">Account</a>
+            <a href="#">Help</a>
+        </nav>
+    </header>
+
+    <main class="main_content">
+
+
+        <div class="profile_header">
+            <div class="avatar_container">
+                <div class="avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="edit_icon" title="Edit Profile">
+                    <i class="fas fa-pen"></i>
+                </div>
+            </div>
+            <div class="profile_name">Klára Kloosová</div>
+            <div class="profile_email">klara.kloosova@domain.com</div>
+        </div>
+
+        <div class="group_title">ACCOUNT & SECURITY</div>
+        <div class="settings_group">
+            <a href="#" class="settings_item">
+                <div class="item">
+                    Personal details
+                </div>
+            </a>
+            <a href="#" class="settings_item">
+                <div class="item">
+                    Security
+                </div>
+            </a>
+            <a href="#" class="settings_item">
+                <div class="item">
+                    Payment methods
+                </div>
+            </a>
+        </div>
+
+
+        <div class="group_title">MY ACTVITY</div>
+        <div class="settings_group">
+            <a href="#" class="settings_item">
+                <div class="item">
+                    Shopping list
+                </div>
+            </a>
+            <a href="#" class="settings_item">
+                <div class="item">
+                    Receipts
+                </div>
+            </a>
+            <a href="#" class="settings_item">
+                <div class="item">
+                    My Store
+                </div>
+            </a>
+        </div>
+
+
+        <div class="group_title">LOYALTY PROGRAM</div>
+        <div class="settings_group">
+            <a href="#" class="settings_item">
+                <div class="item">
+                    My points
+                </div>
+            </a>
+            <a href="#" class="settings_item">
+                <div class="item">
+                    Vouchers
+                </div>
+            </a>
+            <a href="#" class="settings_item">
+                <div class="item">
+                    How it works
+                </div>
+            </a>
+        </div>
+
+
+        <div class="group_title">APP SETTINGS</div>
+        <div class="settings_group">
+            <a href="#" class="settings_item">
+                <div class="item">
+                    Notifications
+                </div>
+            </a>
+            <a href="#" class="settings_item">
+                <div class="item">
+                    Appearance
+                </div>
+            </a>
+            <a href="#" class="settings_item">
+                <div class="item">
+                    Language
+                </div>
+            </a>
+            <a href="#" class="settings_item">
+                <div class="item">
+                    Help & Support
+                </div>
+            </a>
+        </div>
+
+
+        <a href="signup.html" class="signout_btn">Sign Out</a>
+
+    </main>
+
+    <footer>
+        <div class="footer_links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Support</a>
+        </div>
+        <div>
+            &copy; 2025 RegalGO. All rights reserved.
+        </div>
+    </footer>
+
+</body>
+</html>

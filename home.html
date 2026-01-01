@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RegalGO - Home</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+
+        }
+
+         body {
+            font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
+            background-color: #f3f4f6;
+            color: #1f2937;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: linear-gradient(90deg, rgba(128, 238, 152, 1) 0%, rgba(9, 209, 199, 1) 50%, rgba(12, 100, 120, 1) 100%);
+            color: white;
+            padding: 0 30px;
+            height: 70px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .logo_container img {
+            height: 40px;
+            width: auto;
+        }
+
+        .logo_container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo_text {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .navbar {
+            display: flex;
+            gap: 25px;
+        }
+
+        .navbar a {
+            color:#dde0e3;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 5px 0;
+            transition: color 0.2s;
+        }
+        .navbar a:hover {
+            color: white;
+        }
+
+        main {
+            width: 100%;
+            max-width: 1100px; 
+            padding: 40px 20px;
+            margin: 0 auto;
+        }
+
+        .welcome_text {
+            margin-bottom: 30px;
+        }
+
+        .welcome_text h1 {
+            color: #111827;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .welcome_text p {
+            color: #6b7280;
+            font-size: 1.1rem;
+        }
+
+        .quick_actions {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            padding-bottom: 5px;
+        }
+
+        .action {
+            background: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #374151;
+            text-decoration: none;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: all 0.2s;
+        }
+        .action:hover {
+            border-color: #0c505c;
+            color: #0c505c;
+            background-color: #f0fdfa;
+        }
+
+        .main_container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: start;
+        }
+
+        .qr_card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05); 
+            border: 1px solid rgba(255,255,255,0.5);
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+            align-items: center;
+        }
+
+        .qr_card img {
+            width: 200px;
+            height: 200px;
+            margin-bottom: 25px;
+            padding: 10px;
+            background: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-radius: 10px;
+        }
+
+        .qr_card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #1F2937;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .qr_card h2 {
+            color: #0c505c;
+            font-size: 1.6rem;
+            margin-bottom: 25px;
+        }
+
+        .shopping_list_card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .shopping_list_card h3 {
+            font-size: 1.2rem;
+            color: #111827;
+            margin-bottom: 15px;
+        }
+
+        .list_history {
+            text-decoration: none;
+            font-size: 0.9rem;
+            color: #0c505c;
+            font-weight: 600;
+        }
+
+        .list_items {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .list_item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .list_item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #09d1c7; 
+        }
+
+        .list_item label {
+            font-size: 1rem;
+            color: #374151;
+            cursor: pointer;
+        }
+
+        .add_item_btn {
+            width: 100%;
+            padding: 10px;
+            background-color: #f3f4f6;
+            border: 2px solid #d1d5db;
+            border-radius: 10px;
+            color: #6b7280;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .add_item_btn:hover {
+            background-color: #f0fdfa;
+            border-color: #09d1c7;
+            color: #0c505c;
+        }
+        
+        .list_item input:checked + label {
+            text-decoration: line-through;
+            color: #9ca3af;
+        }
+
+        .right_side {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .store_info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05); 
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .store_info h4 {
+            font-size: 1.3rem;
+            margin-bottom: 2px;
+            color: #111827;
+        }
+
+        .status_badge {
+            background-color: #d1fae5;
+            color: #065f46;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .points_card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05); 
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .points_number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #0f766e; 
+        }
+
+        .points_label {
+            font-size: 1.5rem;
+            color: #6b7280;
+            margin-bottom: 5px;
+        }
+
+        .progress_container {
+            width: 100%;
+            height: 8px;
+            background-color: #e5e7eb; 
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .progress_bar {
+            height: 100%;
+            width: 86%; 
+            background: linear-gradient(90deg, rgba(128, 238, 152, 1) 0%, rgba(9, 209, 199, 1) 50%, rgba(12, 100, 120, 1) 100%);
+            border-radius: 10px;
+        }
+
+        .points_card a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #0f766e;
+            transition: color 0.2s;
+        }
+        .points_card a:hover {
+            color:#0c505c;
+        }
+
+        .receipts_card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05); 
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .receipt_item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #f3f4f6;
+            cursor: pointer;
+        }
+        .receipt_item:last-child {
+            border-bottom: none;
+        }
+
+        .receipt_info p {
+            font-weight: 600;
+            color: #1f2937;
+        }
+
+        .receipt_date {
+            font-size: 0.85rem;
+            color: #9ca3af;
+        }
+
+        .recepit_amount {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #111827;
+        }
+
+        .view_all {
+            text-decoration: none;
+            font-size: 0.9rem;
+            color: #0c505c;
+            font-weight: 600;
+        }
+
+        footer {
+            background-color: white;
+            border-top: 1px solid #e5e7eb;
+            padding: 30px 0;
+            margin-top: auto; 
+            text-align: center;
+            color: #6b7280;
+            font-size: 0.9rem;
+            
+        }
+
+        footer a {
+            text-decoration: none;
+            color: #6b7280;
+        }
+        footer a:hover {
+            color: #4a4e57;
+        }
+
+        .footer_links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 15px;
+        }
+
+/*Breakpointy*/
+
+        /* Tablety a menší laptopy */
+        @media (max-width: 1024px) {
+            main {
+                padding: 30px 15px;
+            }
+            
+            .main_container {
+                gap: 20px;
+            }
+        }
+
+
+        /* Tablety na výšku a velké telefony */
+        @media (max-width: 768px) {
+            .main_container {
+                grid-template-columns: 1fr;
+            }
+
+            .qr_card {
+                order: -1; 
+            }
+            
+            .navbar {
+                gap: 15px; 
+            }
+        }
+
+        /* Telefony */
+        @media (max-width: 480px) {
+            header {
+                height: auto;
+                flex-direction: column;
+                padding: 15px;
+                gap: 15px;
+            }
+
+            .navbar {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .navbar a {
+                color: white;
+            }
+
+            .quick_actions {
+                overflow-x: auto;
+                padding-bottom: 10px;
+                justify-content: flex-start;
+            }
+            
+            .action {
+                white-space: nowrap;
+            }
+
+            .qr_card img {
+                width: 160px;
+                height: 160px;
+                margin-bottom: 20px;
+            }
+
+            .welcome_text h1 {
+                font-size: 1.6rem;
+            }
+
+            .store_info h4 {
+                font-size: 1.1rem;
+            }
+
+            .points_number {
+                font-size: 2.5rem;
+            }
+
+            .footer_links {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <a href="home.html" class="logo_container">
+            <img src="logo.png" >
+            <span class="logo_text">RegalGO</span>
+        </a>
+        <nav class="navbar">
+            <a href="home.html">Home</a>
+            <a href="shopping.html">Shopping</a>
+            <a href="account.html">Account</a>
+            <a href="#">Help</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="welcome_text">
+            <h1>Welcome back, Klára!</h1>
+            <p>Ready for your shopping today?</p>
+        </div>
+
+        <div class="quick_actions">
+            <a href="#shopping_list_box" class="action">🛒 Shopping List</a>
+            <a href="shopping.html" class="action">📍 Find Item</a>
+            <a href="#" class="action">🏷️ Vouchers</a>
+        </div>
+
+        <div class="main_container">
+            <div class="left_side" style="display: flex; flex-direction: column; gap: 20px;">
+                
+                <div class="qr_card">
+                    <h2>Scan to Enter</h2>
+                    <img src="qrcode.png" alt="QR Code" class="qr_code_img">
+                    <p style="color: #6b7280; max-width: 250px; line-height: 1.5;">
+                        Use this code at the entrance gate and at the checkout.
+                    </p>
+                </div>
+
+                <div class="points_card">
+                    <h3>My Regal Points</h3>
+                    <span class="points_number">259</span>
+                    <span class="points_label">pts</span>
+                
+                    <div class="progress_container">
+                        <div class="progress_bar"></div>
+                    </div>
+                    <p>41 pts to next reward</p>
+                    <a href="#">View rewards</a>
+                </div>
+            </div>
+
+            <div class="right_side">
+                <div class="store_info">
+                    <h4>Praha Žižkov</h4>
+                    <div class="status_badge">
+                        <p>Open</p>
+                    </div>
+                </div>
+                <div class="receipts_card">
+                    <h3>
+                        Recent Receipts
+                        <a href="#" class="view_all">View all</a>
+                    </h3>
+                    <div class="receipts_list">
+                        <div class="receipt_item">
+                            <div class="receipt_info">
+                                <p>Praha Žižkov</p>
+                                <div class="receipt_date">Yesterday, 18:30</div>
+                            </div>
+                            <div class="receipt_amount">540 CZK</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="shopping_list_card" id="shopping_list_box">
+                    <h3>
+                        My Shopping List
+                        <a href="#" class="list_history">History</a>
+                    </h3>
+                    <div class="list_items">
+                        <div class="list_item">
+                            <input type="checkbox" id="item1">
+                            <label for="item1">Milk</label>
+                        </div>
+                        <div class="list_item">
+                            <input type="checkbox" id="item2">
+                            <label for="item2">Spaghetti</label>
+                        </div>
+                        <div class="list_item">
+                            <input type="checkbox" id="item3">
+                            <label for="item3">Apple</label>
+                        </div>
+                        <div class="list_item">
+                            <input type="checkbox" id="item4">
+                            <label for="item4">Chicken</label>
+                        </div>
+                    </div>
+                    <button class="add_item_btn">+ Add Item</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer_links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Support</a>
+        </div>
+        <div>
+            &copy; 2025 RegalGO. All rights reserved.
+        </div>
+    </footer>
+</body>
+</html>

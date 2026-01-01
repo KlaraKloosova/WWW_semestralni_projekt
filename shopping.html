@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RegalGO - Shopping</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            max-width: 100%;
+        }
+
+         body {
+            font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
+            background-color: #f3f4f6;
+            color: #1f2937;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        header {
+            background: linear-gradient(90deg, rgba(128, 238, 152, 1) 0%, rgba(9, 209, 199, 1) 50%, rgba(12, 100, 120, 1) 100%);
+            color: white;
+            padding: 0 30px;
+            height: 70px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .logo_container img {
+            height: 40px;
+            width: auto;
+        }
+
+        .logo_container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo_text {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .navbar {
+            display: flex;
+            gap: 25px;
+        }
+
+        .navbar a {
+            color:#dde0e3;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 5px 0;
+            transition: color 0.2s;
+        }
+        .navbar a:hover {
+            color: white;
+        }
+
+         main {
+            width: 100%;
+            max-width: 1100px;
+            padding: 40px 20px; 
+            margin: 0 auto;
+        }
+
+        .selection_title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1F2937;
+            margin-bottom: 5px;
+        }
+
+        .selection_subtitle {
+            font-size: 0.95rem;
+            color:#6b7280;
+            font-weight: 400;
+            margin-bottom: 15px;
+        }
+
+        .store_selection {
+            display: flex;
+            gap: 10px; 
+            padding-bottom: 15px;
+        }
+
+        .store_name {
+            background: white;
+            padding: 10px 20px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: #374151;
+            text-decoration: none;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: all 0.2s;
+        }
+
+        .store_name:hover {
+            border-color: #0c505c;
+            color: #0c505c;
+            background-color: #f0fdfa;
+        }
+        .store_name.active {
+            border-color: #0c505c;
+            border:rgba(12, 100, 120, 1);
+            color: #0c505c;
+            background-color: #f0fdfa;
+        }
+
+        .add_store {
+            width: 35px;
+            height: 35px;
+            color: #0c505c;
+            font-size: 0.9rem;
+            background-color: #f0fdfa;
+            border-style: none;
+            border-radius: 50%;
+            font-weight: 600;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: all 0.2s;
+        }
+        .add_store:hover {
+            background-color: #51cbc5;
+            color: #fff;
+        }
+
+        .search_bar {
+            display: flex;
+            background: white;
+            border-radius: 50px;
+            padding: 10px 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+            border: 1px solid white;
+        }
+
+        .search_input {
+            border: none;
+            outline: none;
+            font-size: 1rem;
+            color: #374151;
+            margin-left: 10px;
+            width: 100%;
+        }
+
+        .categories {
+            display: flex;
+            gap: 10px; 
+            padding-bottom: 15px;
+        }
+
+        .category_pill {
+            background: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #374151;
+            text-decoration: none;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: all 0.2s;
+        }
+        .category_pill:hover {
+            border: none;
+            color: #0c505c;
+            background-color: #f0fdfa;
+        }
+
+        .product_grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .product_card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            border: 1px solid rgba(255,255,255,0.5);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .product_card img {
+            width: 100px;
+            height: 100px;
+        }
+
+        .product_title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #1F2937;
+            margin-bottom: 5px;
+        }
+
+         .product_category {
+            font-size: 0.85rem;
+            color: #868c96;
+            margin-bottom: 10px;
+        }
+
+        .product_price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #0f766e;
+            margin-bottom: 15px;
+        }
+
+        .stock_status {
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: 10px;
+            width: 100%;
+        }
+
+        .in_stock {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+        .low_stock {
+            background-color: #fef3c7;
+            color: #92680e;
+        }
+        .out_stock {
+            background-color: #f3f4f6;
+            color: #6b7280;
+        }
+
+        footer {
+            background-color: white;
+            border-top: 1px solid #e5e7eb;
+            padding: 30px 0;
+            margin-top: auto; 
+            text-align: center;
+            color: #6b7280;
+            font-size: 0.9rem;
+            
+        }
+
+        footer a {
+            text-decoration: none;
+            color: #6b7280;
+        }
+
+        footer a:hover {
+            color: #4a4e57;
+        }
+
+        .footer_links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 15px;
+        }
+
+/*Breakpointy*/
+
+        /* Tablety a menší laptopy */
+        @media (max-width: 1024px) {
+            .product_grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            main {
+                padding: 30px 15px;
+            }
+        }
+
+        /* Tablety na výšku a velké telefony */
+        @media (max-width: 768px) {
+            .product_grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            header {
+                padding: 0 15px;
+            }
+            
+            .navbar {
+                gap: 15px;
+            }
+            
+            .store_selection {
+                overflow-x: auto;
+            }
+        }
+
+        /* Telefony */
+        @media (max-width: 480px) {
+            
+            body, html {
+                overflow-x: hidden; 
+            }
+
+            header {
+                height: auto;
+                flex-direction: column;
+                padding: 15px;
+                gap: 15px;
+            }
+
+            .navbar {
+                width: 100%;
+                justify-content: space-between;
+                font-size: 0.9rem;
+            }
+
+            .navbar a {
+                color: white;
+            }
+            
+            .product_grid {
+                grid-template-columns: 1fr; 
+            }
+
+            .store_selection {
+                overflow-x: auto;
+                justify-content: flex-start;
+                margin-bottom: 10px;
+            }
+
+            .store_name {
+                padding: 8px 12px;
+                font-size: 0.85rem;
+                white-space: nowrap;
+            }
+            
+            .selection_title {
+                font-size: 1.3rem;
+            }
+
+            .footer_links {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+
+</head>
+<body>
+    <header>
+        <a href="home.html" class="logo_container">
+            <img src="logo.png" >
+            <span class="logo_text">RegalGO</span>
+        </a>
+        <nav class="navbar">
+            <a href="home.html">Home</a>
+            <a href="shopping.html">Shopping</a>
+            <a href="account.html">Account</a>
+            <a href="#">Help</a>
+        </nav>
+    </header>
+<main>
+        <div class="controls_section">
+            <div class="selection_title">Check available items!</div>
+            <div class="selection_subtitle">Often visited:</div>
+            <div class="store_selection">
+                <button class="store_name active" >Praha Žižkov</button>
+                <button class="store_name">Pardubice Polabiny</button>
+                <button class="store_name">Kutná Hora</button>
+                <button class="add_store">
+                    <i class="fas fa-plus"></i>
+                </button>
+
+            </div>
+
+            <div class="search_bar">
+                <input type="text" class="search_input" placeholder="Find groceries (e.g. Milk, Bread)...">
+            </div>
+
+            <div class="categories">
+                <button class="category_pill">All</button>
+                <button class="category_pill">Fresh</button>
+                <button class="category_pill">Pantry</button>
+                <button class="category_pill">Dairy</button>
+                <button class="category_pill">Drinks</button>
+            </div>
+        </div>
+
+        <div class="product_grid">
+
+            <div class="product_card">
+                <img src="products/apple.png">
+                <div class="product_title">Apples</div>
+                <div class="product_category">Fresh</div>
+                <div class="product_price">35 CZK</div>
+                <div class="stock_status in_stock">📍 Praha Žižkov</div>
+            </div>
+
+            <div class="product_card">
+                <img src="products/milk.png">
+                <div class="product_title">Milk</div>
+                <div class="product_category">Dairy</div>
+                <div class="product_price">25 CZK</div>
+                <div class="stock_status low_stock">⚠️ Low Stock</div>
+            </div>
+
+            <div class="product_card">
+                <img src="products/egg.png">
+                <div class="product_title">Eggs</div>
+                <div class="product_category">Farm</div>
+                <div class="product_price">55 CZK</div>
+                <div class="stock_status in_stock">📍 Praha Žižkov</div>
+            </div>
+
+            <div class="product_card">
+                <img src="products/banana.png">
+                <div class="product_title">Bananas</div>
+                <div class="product_category">Fresh</div>
+                <div class="product_price">29 CZK</div>
+                <div class="stock_status in_stock">📍 Praha Žižkov</div>
+            </div>
+
+            <div class="product_card">
+                <img src="products/cheese.png">
+                <div class="product_title">Cheese</div>
+                <div class="product_category">Dairy</div>
+                <div class="product_price">45 CZK</div>
+                <div class="stock_status out_stock">❌ Out of Stock</div>
+            </div>
+
+            <div class="product_card">
+                <img src="products/water.png">
+                <div class="product_title">Mineral Water</div>
+                <div class="product_category">Drinks</div>
+                <div class="product_price">15 CZK</div>
+                <div class="stock_status in_stock">📍 Praha Žižkov</div>
+            </div>
+
+            <div class="product_card">
+                <img src="products/spaghetti.png">
+                <div class="product_title">Spaghetti</div>
+                <div class="product_category">Pantry</div>
+                <div class="product_price">30 CZK</div>
+                <div class="stock_status in_stock">📍 Praha Žižkov</div>
+            </div>
+
+            <div class="product_card">
+                <img src="products/chicken.png">
+                <div class="product_title">Chicken Breast</div>
+                <div class="product_category">Meat</div>
+                <div class="product_price">120 CZK</div>
+                <div class="stock_status low_stock">⚠️ Low Stock</div>
+            </div>
+
+        </div>
+    </main>
+    <footer>
+        <div class="footer_links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Support</a>
+        </div>
+        <div>
+            &copy; 2025 RegalGO. All rights reserved.
+        </div>
+    </footer>
+</body>
+</body>
+</html>

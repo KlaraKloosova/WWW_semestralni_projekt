@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RegalGO - Sign Up</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
+            background: linear-gradient(180deg, rgba(128, 238, 152, 1) 0%, rgba(9, 209, 199, 1) 50%, rgba(12, 100, 120, 1) 100%);
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        .brand_logo {
+            position: absolute; 
+            top: 25px;          
+            left: 30px;         
+            display: flex;     
+            align-items: center;
+            gap: 12px;          
+            text-decoration: none; 
+            transition: opacity 0.3s ease;
+        }
+        .brand_logo:hover {
+            opacity: 0.8;       
+        }
+
+        .logo_img {
+            height: 40px;       
+            width: auto;
+            
+        }
+
+        .logo_text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1f2937;     
+        }
+
+        main {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .welcome_text {
+            text-align: center;
+            max-width: 800px;
+            width: 100%;
+            color: #181e28;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            margin-top: 30px;
+        }
+
+        .welcome_text h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .welcome_text p {
+            line-height: 1.5;
+        }
+
+        .signup_card {
+            
+            max-width: 400px;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);;
+            padding: 25px;
+            text-align: center;
+            margin-bottom: 20px;
+            
+        }
+
+        .signup_card h2 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 12px;
+        }
+
+        .signup_card p {
+            margin-bottom: 20px;
+            color: #6b7280;
+        }
+
+        .form_group {
+            text-align: left;
+            
+        }
+
+        .name_row {
+            display: flex;
+            gap: 10px;
+        }
+
+        input {
+            padding: 14px 16px;
+            margin-bottom: 16px;
+            font-size: 0.95rem;
+            color: #374151;
+            background-color: #f3f4f6;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            width: 100%;
+            transition: border-color 0.2s, background-color 0.2s;
+        }
+        input:focus {
+            outline: none;
+            background-color: #fafafa;
+            border-color: #0c505c;
+        }
+
+        .submit_btn {
+            width: 100%;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #fff;
+            background-color: #374151;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            margin-top: 10px;
+        }
+        .submit_btn:hover {
+            background-color: #1f2937;
+        }
+
+        .submit_btn a {
+            text-decoration: none;
+            color: #fff;
+        }
+        
+
+        .login_link {
+            margin-top: 20px;
+            font-size: 0.875rem;
+            color: #6B7280;
+        }
+
+        .login_link a {
+            color: #374151;
+            text-decoration: underline;
+            font-weight: 600;
+        }
+
+        .app_download{
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            padding-bottom: 20px;
+        }
+
+        .download_btn {
+            background-color: white;
+            color: #303a48;
+            font-size: 1rem;
+            width: 170px;
+            padding: 10px;
+            border: none;
+            border-radius: 12px;
+            line-height: 1.4;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .download_btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+        }
+
+/*Breakpointy*/
+
+        /* Tablety a menší laptopy */
+        @media (max-width: 1024px) {
+            main {
+                padding-top: 80px; 
+                padding-bottom: 40px;
+            }
+        }
+
+        /* Tablety na výšku a velké telefony */
+        @media (max-width: 768px) {
+            .brand_logo {
+                top: 20px;
+                left: 20px;
+            }
+            
+            .signup_card { 
+                width: 85%;
+                max-width: 450px;
+            }
+
+            .welcome_text {
+                padding: 0 20px;
+            }
+        }
+
+        /* Telefony */
+        @media (max-width: 480px) {
+            .brand_logo {
+                top: 15px;
+                left: 15px;
+            }
+            .logo_img {
+                height: 32px;
+            }
+            .logo_text {
+                font-size: 1.3rem;
+            }
+
+            .name_row {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .signup_card {
+                width: 90%; 
+                padding: 20px;
+            }
+            .welcome_text h1 {
+                font-size: 1.5rem;
+            }
+            .signup_card h2 {
+                font-size: 1.4rem;
+            }
+
+            .app_download {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+            .download_btn {
+                width: 100%; 
+                max-width: 280px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <a href="home.html" class="brand_logo">
+        <img src="logo_black.png" alt="RegalGO Logo" class="logo_img">
+        <span class="logo_text">RegalGO</span>
+    </a>
+    <main>
+        <div class="welcome_text">
+            <h1>Create Account</h1>
+            <p>Join RegalGO today and unlock convenient shopping.</p>
+        </div>
+
+        <div class="signup_card">
+            <h2>Sign Up</h2>
+            <p>Fill in your details to get started.</p>
+
+            <form class="signup_form">
+                <div class="form_group">
+                    <div class="name_row">
+                        <input type="text" id="firstname" placeholder="First Name">
+
+                        <input type="text" id="lastname" placeholder="Last Name">
+                    </div>
+                    <input type="email" id="email" placeholder="E-mail">
+
+                    <input type="tel" id="phone" placeholder="Phone Number">
+
+                    <input type="password" id="password" placeholder="Password">
+
+                    <input type="password" id="confirm_password" placeholder="Confirm Password">
+                </div>
+                <button type="submit" class="submit_btn"><a href="home.html">Create Account</a></button>
+            </form>
+
+            <div class="login_link">
+                <p>Already have an account? <a href="#">Log in here</a>.</p>
+            </div>
+        </div>
+        <div class="app_download">
+            <a href="#" title="Download in the App Store">
+                <button class="download_btn">Download on the App Store</button>
+            </a>
+            <a href="#" title="Download on Google Play">
+                <button class="download_btn">Download on Google Play</button>
+            </a>
+        </div>
+    </main>
+</body>
+</html>
